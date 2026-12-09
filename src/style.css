@@ -40,3 +40,117 @@ body .workspace>footer{padding:4px 12px;flex-shrink:0}
 #exchange-menu{position:fixed;inset:auto;margin:0;padding:4px;min-width:205px;border:1px solid var(--rule);border-radius:6px;background:white;box-shadow:0 8px 24px #182e4926}#exchange-menu button{display:block;width:100%;text-align:left;border:0;background:white;padding:8px 12px}#exchange-menu button:hover,#exchange-menu button:focus{background:#edf1f7}
 #file-status{position:fixed;bottom:12px;right:12px;max-width:440px;background:white;border:1px solid var(--rule);padding:10px;border-radius:6px;z-index:10}
 .relation-hit{fill:none;stroke:transparent;stroke-width:12;cursor:pointer}.relation.selected{stroke:#14458f;stroke-width:2.5}.route-handle{fill:white;stroke:#14458f;stroke-width:2;cursor:move}.table-head,#diagram{touch-action:none}
+
+
+/* ---------- MatiQ Liquid Glass theme overrides ---------- */
+html[data-platform="darwin"],
+html[data-platform="darwin"] body {
+  background: transparent;
+}
+.studio {
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-card, 13px);
+  background: var(--mq-card-bg, rgba(255, 255, 255, 0.56));
+  box-shadow: var(--mq-glass-rim, none);
+}
+.pane-bar,
+.canvas-foot {
+  background: var(--mq-fill-1, rgba(20, 40, 80, 0.04));
+  border-color: var(--mq-line, #dcdee3);
+  color: var(--mq-fg-1, #4a4f57);
+}
+.code-wrap {
+  background: var(--mq-bg-1, #f5f6f8);
+}
+.code-wrap pre {
+  color: var(--mq-fg-2, #777d87);
+  border-right-color: var(--mq-line, #dcdee3);
+}
+#source {
+  color: var(--mq-fg-0, #203b63);
+  font-family: var(--mq-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace) !important;
+}
+#diagram-scroll {
+  background-color: var(--mq-bg-1, #f8f9fb);
+  background-image: radial-gradient(var(--mq-line-strong, #d9dde5) 1px, transparent 1px);
+}
+.table-head {
+  fill: var(--mq-bg-2, #edf1f7);
+  stroke: var(--mq-line-strong, #ccd5e3);
+}
+.table-body {
+  fill: var(--mq-bg-0, #ffffff);
+  stroke: var(--mq-line-strong, #ccd5e3);
+}
+.table-card.selected .table-head,
+.table-card.selected .table-body {
+  stroke: var(--mq-signal, #3282ff);
+}
+.table-name {
+  fill: var(--mq-fg-0, #203656);
+}
+.column-name {
+  fill: var(--mq-fg-1, #303944);
+}
+.column-type {
+  fill: var(--mq-fg-2, #6a7484);
+}
+.table-key {
+  fill: var(--mq-signal-text, #1f5fcc);
+}
+.table-cell-rule {
+  stroke: var(--mq-line, #d8dfe9);
+}
+.relation {
+  stroke: var(--mq-fg-2, #8b9bb2);
+}
+.relation.selected {
+  stroke: var(--mq-signal, #3282ff);
+}
+.relation-label {
+  fill: var(--mq-fg-1, #4c658a);
+}
+.relationship-symbol {
+  stroke: var(--mq-fg-1, #526e94);
+}
+.relationship-optional,
+.route-handle {
+  fill: var(--mq-bg-0, #ffffff);
+  stroke: var(--mq-signal, #3282ff);
+}
+#parse-status {
+  color: var(--mq-state-ok, #38644e);
+}
+#parse-status.error,
+#exchange-error,
+#problem-list button {
+  color: var(--mq-state-crit, #f08c82);
+}
+#problems {
+  background: color-mix(in srgb, var(--mq-state-crit, #c0453c) 12%, transparent);
+  border-top-color: color-mix(in srgb, var(--mq-state-crit, #c0453c) 32%, transparent);
+}
+#exchange-menu,
+#file-status {
+  background: var(--mq-glass-sheen, none), var(--mq-glass-menu, rgba(255, 255, 255, 0.85));
+  backdrop-filter: var(--mq-glass-filter, blur(32px));
+  -webkit-backdrop-filter: var(--mq-glass-filter, blur(32px));
+  border-color: var(--mq-line-strong, #c7cad1);
+  border-radius: var(--mq-radius-card, 13px);
+  box-shadow: var(--mq-glass-edge, none), var(--mq-glass-drop, none);
+  color: var(--mq-fg-0, #1b1d21);
+}
+#exchange-menu button {
+  background: transparent;
+  color: var(--mq-fg-0, #1b1d21);
+  border-radius: var(--mq-radius-chip, 8px);
+}
+#exchange-menu button:hover,
+#exchange-menu button:focus {
+  background: var(--mq-fill-2, #edf1f7);
+}
+#inspector {
+  background: var(--mq-card-bg, rgba(255, 255, 255, 0.56));
+  border-color: var(--mq-line, #dcdee3);
+  border-radius: var(--mq-radius-btn, 10px);
+}
