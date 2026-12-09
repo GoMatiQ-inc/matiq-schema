@@ -3,7 +3,7 @@
   "id": "com.matiq.schema",
   "name": "DBSchema",
   "description": "Design database schemas locally. Edit DBML and explore tables and relationships.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "sdk": 1,
   "dataVersion": 1,
   "runtime": "electron-45.2.3",
