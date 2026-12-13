@@ -1,19 +1,14 @@
-# Paste-ready prompt for a new MatiQ Solutions tool
+# Working on DBSchema (`matiq-schema`)
 
-Use everything I write after this prompt as the brief for a new MatiQ Solutions tool. Choose a sensible short name and repository name from that brief. Make reasonable implementation decisions and ask only when missing information genuinely blocks progress. Build only the requested scope.
+Standalone local desktop database design tool (`com.matiq.schema`, DBSchema) in the MatiQ Solutions family, built on the MatiQ Solutions desktop SDK (`@matiq-solutions/sdk`, not the Go MatiQ platform feature SDK). Read `README.md`, `docs/prototype-validation.md`, and `docs/desktop-validation.md` before changing behavior.
 
-Use the current qualified MatiQ Solutions desktop SDK. Start here: https://github.com/GoMatiQ-inc/matiq-solutions/blob/main/packages/sdk/README.md. This is the desktop SDK, not the Go MatiQ platform feature SDK.
+- Keep one implementation in this repository that produces both the standalone Electron app and the installable Solutions `.mqt` package (`src/tool.cjs`, `src/preload.cjs`, `src/index.html`, `src/app.mjs`, `src/schema.mjs`, `src/style.css`). Never copy tool implementation into `matiq-solutions`.
+- Keep all editing, parsing (`@dbml/core`), SQL/file import, and DBML/SQL/PNG/PDF/SVG export strictly local with no required database server, model, or cloud account.
+- Save projects atomically inside the SDK-provided data directory, preserve declared SQL types on export, and block close/update when there are unsaved edits.
+- Keep the renderer sandboxed (`src/preload.cjs`), build the browser bundle with `npm run build:ui`, and keep generated `.prototype/`, `dist/`, `src/app.js`, and local registration files out of Git.
+- Verify changes with `npm test` (unit/parser/storage/export) and `npm run test:native` (real Electron standalone workflow; set `DBSCHEMA_SUITE` to a matching `matiq-solutions` checkout to verify hosted installation and unified Settings). On Linux, run native tests under `xvfb-run` with a finite timeout.
+- Do not claim release signing, notarization, or cross-OS qualification from development-key or single-OS runs. Update `docs/desktop-validation.md` with actual evidence and limitations.
 
-Keep the tool in its own repository with ONE implementation that produces both a standalone app and an installable Solutions package. Never copy its implementation into the Solutions repository. Keep core processing and data local, with no required subscription or cloud account. Tools and models install only by explicit user choice. Use the existing marketplace and independent installed-tool update mechanisms; preserve user data and active work.
+## Prototype first
 
-Prototype first. Reuse the exact current SDK standalone shell and Solutions shell, branding, compact navigation and unified settings. Use short app names without repeating MatiQ. Hosted app navigation belongs in the top bar; its gear opens that app’s section of Solutions Settings. Reuse the actual renderer with a simulated native bridge. Create or update the repository-owned prototype, register it in the existing Solutions prototype, and show me working standalone and hosted previews through the existing private review service. Save prototype source in Git and keep generated exports ignored. Wait for my explicit approval before applying the design or implementing production behavior. Feedback alone is not approval.
-
-After approval, build in small, complete vertical slices. Make one useful workflow work end to end before expanding. Inspect relevant existing code and helpers, give a brief plan and acceptance checks, then execute. Avoid speculative abstractions, optional features, unrelated refactors and new infrastructure.
-
-Debug quickly: reproduce each defect with the smallest relevant test, fix it, then run affected regressions. Use headless Linux tests for compatible work and the existing isolated native VM/CI for OS-specific checks. Targeted tests should run only their required fixtures and integrations. Reuse verified dependencies and unchanged artifacts. Do not repeatedly sign, notarize, rebuild installers or run unrelated browser/export/platform matrices while debugging small changes.
-
-Package coherent passing slices. Once the requested workflows pass, complete required release qualification on the final artifacts in both standalone and suite forms. Do not skip required checks, reuse stale evidence for changed code, invent success or silently reduce scope. Keep updates concise: working behavior, current blocker and next check. Follow existing machine, storage, credential, service and release policies without inventing extra approval gates.
-
-Deliver the prototype first. After approval, deliver the real app, suite package, source, reusable prototype, test evidence and exact remaining limitations. Finish authorized work through installation and verification on the agreed target. Do not declare completion from scaffolding, mocks or a signed build alone.
-
-My tool brief follows:
+Before implementing UI changes, update the repository-owned prototype (`prototype/manifest.json`, `prototype/bridge.js`) with `npm run prototype`. Reuse the exact shared SDK standalone and Solutions hosted shells and the real `src/` renderer — never duplicate tool UI in `matiq-solutions`. Verify standalone and hosted modes and wait for explicit owner approval before applying design changes (`prestart` and `prepackage` enforce `matiq-tool prototype check` against `prototype/approval.json`).
